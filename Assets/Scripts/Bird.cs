@@ -17,7 +17,7 @@ public class Bird : MonoBehaviour
     private void Awake()
     {
         _jumper = new(_jumpingForce);
-        
+
         _rigidbody = GetComponent<Rigidbody2D>();
     }
 
@@ -33,13 +33,18 @@ public class Bird : MonoBehaviour
         _triggerCollisionTracker.Triggered -= Die;
     }
 
+    public void Activate()
+    {
+        gameObject.SetActive(true);
+        transform.position = Vector3.zero;
+    }
+
     private void Jump()
         => _jumper.Jump(_rigidbody);
 
     private void Die()
     {
-        Destroy(gameObject);
-
         Died?.Invoke();
+        gameObject.SetActive(false);
     }
 }
